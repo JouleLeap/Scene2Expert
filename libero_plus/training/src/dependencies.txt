@@ -1,0 +1,9 @@
+3.10.12 (main, Jan 26 2026, 14:55:28) [GCC 11.4.0]
+mujoco 3.3.7
+numpy 1.26.4
+scipy 1.15.3
+cv2 4.12.0
+robosuite 1.4.1
+torch 2.8.0+cu128
+CUDA 12.8 devices 8
+LIBERO: /opt/source, original, lab runtime

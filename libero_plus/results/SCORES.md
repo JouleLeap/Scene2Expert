@@ -1,22 +1,34 @@
-# Scene2Expert on LIBERO-Plus
+# LIBERO-Plus results
 
-10,030 of 10,030 variant records. 0 execution errors.
+**9,484 of 10,030 variants succeeded (94.56%).** The pooled score weights each variant equally. Giving equal weight to each of the seven categories yields 94.32%.
 
-| Group | Name | Successful | Episodes | Rate | Errors |
-|---|---|---:|---:|---:|---:|
-| suite | Spatial | 2373 | 2402 | 98.79% | 0 |
-| suite | Object | 2482 | 2518 | 98.57% | 0 |
-| suite | Goal | 2451 | 2591 | 94.60% | 0 |
-| suite | Long | 2462 | 2519 | 97.74% | 0 |
-| perturbation | Background Textures | 1071 | 1076 | 99.54% | 0 |
-| perturbation | Camera Viewpoints | 1599 | 1599 | 100.00% | 0 |
-| perturbation | Language Instructions | 1467 | 1537 | 95.45% | 0 |
-| perturbation | Light Conditions | 1132 | 1142 | 99.12% | 0 |
-| perturbation | Objects Layout | 1355 | 1525 | 88.85% | 0 |
-| perturbation | Robot Initial States | 1543 | 1550 | 99.55% | 0 |
-| perturbation | Sensor Noise | 1601 | 1601 | 100.00% | 0 |
-| all | Total | 9768 | 10030 | 97.39% | 0 |
+## Suites
 
-Pooled success is the number of successful episodes divided by the number of recorded episodes. Each registered variant contributes one episode. Unrouted instructions count as unsuccessful. A partial run or a run with exceptions is marked as incomplete.
+| Suite | Successes | Episodes | Success rate |
+| --- | ---: | ---: | ---: |
+| Spatial | 2,347 | 2,402 | 97.71% |
+| Object | 2,471 | 2,518 | 98.13% |
+| Goal | 2,249 | 2,591 | 86.80% |
+| Long | 2,417 | 2,519 | 95.95% |
+| **Overall** | **9,484** | **10,030** | **94.56%** |
 
-The unweighted mean of the seven unrounded success rates is **97.50%**.
+## Perturbations
+
+| Perturbation | Successes | Episodes | Success rate |
+| --- | ---: | ---: | ---: |
+| Background Textures | 925 | 1,076 | 85.97% |
+| Camera Viewpoints | 1,550 | 1,599 | 96.94% |
+| Language Instructions | 1,427 | 1,537 | 92.84% |
+| Light Conditions | 1,137 | 1,142 | 99.56% |
+| Objects Layout | 1,334 | 1,525 | 87.48% |
+| Robot Initial States | 1,543 | 1,550 | 99.55% |
+| Sensor Noise | 1,568 | 1,601 | 97.94% |
+| **Overall** | **9,484** | **10,030** | **94.56%** |
+
+## Episode records
+
+The [episode file](episodes.csv) uses one-based IDs within each suite. Each row reports the perturbation category, native success (1 or 0), policy steps after settling, the language path and the stop condition. The [protocol](../../docs/PROTOCOL.md) describes the observations, initial state, 600-step allowance and scoring.
+
+The language column records how the adapter interpreted the instruction. An exact match uses 'raw'. A match after normalization uses 'suffix'. A match through the phrase rules uses 'rules'. An unmatched instruction uses 'unrouted'. The stop column records 'environment' for a native success, 'horizon' for a timeout or 'unrouted' for an unmatched instruction.
+
+[Scores by suite and perturbation](suite_category.csv) · [Summary](summary.json) · [Recompute the tables](../INSTALL.md)

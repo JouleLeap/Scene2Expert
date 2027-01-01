@@ -1,29 +1,29 @@
-suite,category,count,success,failed,percentage,unrouted,mismatch,errors,retry_episodes
-Spatial,Background Textures,258,258,0,100.0,0,0,0,0
-Spatial,Camera Viewpoints,376,376,0,100.0,0,0,0,0
-Spatial,Language Instructions,390,368,22,94.359,0,23,0,0
-Spatial,Light Conditions,292,292,0,100.0,0,0,0,0
-Spatial,Objects Layout,385,382,3,99.221,0,0,0,0
-Spatial,Robot Initial States,350,346,4,98.857,0,0,0,0
-Spatial,Sensor Noise,351,351,0,100.0,0,0,0,0
-Object,Background Textures,248,244,4,98.387,0,0,0,0
-Object,Camera Viewpoints,396,396,0,100.0,0,0,0,0
-Object,Language Instructions,354,330,24,93.22,1,23,0,0
-Object,Light Conditions,297,297,0,100.0,0,0,0,0
-Object,Objects Layout,403,395,8,98.015,0,0,0,0
-Object,Robot Initial States,398,398,0,100.0,0,0,0,0
-Object,Sensor Noise,422,422,0,100.0,0,0,0,0
-Goal,Background Textures,281,281,0,100.0,0,0,0,0
-Goal,Camera Viewpoints,408,408,0,100.0,0,0,0,0
-Goal,Language Instructions,410,391,19,95.366,0,19,0,0
-Goal,Light Conditions,279,279,0,100.0,0,0,0,0
-Goal,Objects Layout,425,304,121,71.529,0,0,0,0
-Goal,Robot Initial States,409,409,0,100.0,0,0,0,0
-Goal,Sensor Noise,379,379,0,100.0,0,0,0,0
-Long,Background Textures,289,288,1,99.654,0,0,0,13
-Long,Camera Viewpoints,419,419,0,100.0,0,0,0,32
-Long,Language Instructions,383,378,5,98.695,1,4,0,21
-Long,Light Conditions,274,264,10,96.35,0,0,0,6
-Long,Objects Layout,312,274,38,87.821,0,0,0,28
-Long,Robot Initial States,393,390,3,99.237,0,0,0,25
-Long,Sensor Noise,449,449,0,100.0,0,0,0,35
+suite,category,n,successes,failures,percent
+Goal,Background Textures,281,222,59,79.0036
+Goal,Camera Viewpoints,408,359,49,87.9902
+Goal,Language Instructions,410,352,58,85.8537
+Goal,Light Conditions,279,277,2,99.2832
+Goal,Objects Layout,425,287,138,67.5294
+Goal,Robot Initial States,409,406,3,99.2665
+Goal,Sensor Noise,379,346,33,91.2929
+Long,Background Textures,289,230,59,79.5848
+Long,Camera Viewpoints,419,419,0,100.0
+Long,Language Instructions,383,378,5,98.6945
+Long,Light Conditions,274,271,3,98.9051
+Long,Objects Layout,312,281,31,90.0641
+Long,Robot Initial States,393,389,4,98.9822
+Long,Sensor Noise,449,449,0,100.0
+Object,Background Textures,248,244,4,98.3871
+Object,Camera Viewpoints,396,396,0,100.0
+Object,Language Instructions,354,330,24,93.2203
+Object,Light Conditions,297,297,0,100.0
+Object,Objects Layout,403,384,19,95.2854
+Object,Robot Initial States,398,398,0,100.0
+Object,Sensor Noise,422,422,0,100.0
+Spatial,Background Textures,258,229,29,88.7597
+Spatial,Camera Viewpoints,376,376,0,100.0
+Spatial,Language Instructions,390,367,23,94.1026
+Spatial,Light Conditions,292,292,0,100.0
+Spatial,Objects Layout,385,382,3,99.2208
+Spatial,Robot Initial States,350,350,0,100.0
+Spatial,Sensor Noise,351,351,0,100.0

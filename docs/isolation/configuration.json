@@ -1,0 +1,71 @@
+{
+  "web_search": "disabled",
+  "project_doc_max_bytes": 0,
+  "model_reasoning_effort": "xhigh",
+  "model": "gpt-6.3-astra",
+  "approval_policy": "never",
+  "sandbox_mode": "read-only",
+  "disabled": {
+    "apps": false,
+    "browser_use": false,
+    "browser_use_external": false,
+    "computer_use": false,
+    "enable_mcp_apps": false,
+    "external_agent_memory_import": false,
+    "goals": false,
+    "hooks": false,
+    "image_generation": false,
+    "in_app_browser": false,
+    "js_repl": false,
+    "memories": false,
+    "multi_agent": false,
+    "plugins": false,
+    "remote_plugin": false,
+    "search_tool": false,
+    "shell_snapshot": false,
+    "shell_tool": false,
+    "skill_mcp_dependency_install": false,
+    "tool_suggest": false,
+    "unified_exec": false,
+    "view_image": false,
+    "web_search_cached": false,
+    "web_search_request": false,
+    "workspace_dependencies": false,
+    "background_paginated_rollout_migration": false,
+    "codex_apps_mcp_2026_07_28": false,
+    "daybreak_program_propagation": false,
+    "mcp_2026_07_28": false,
+    "realtime_frames_local": false,
+    "remote_control": false,
+    "windows_sandbox_service": false
+  },
+  "capabilities": [],
+  "tools": [
+    {
+      "type": "function",
+      "name": "lab",
+      "description": "Your sole work environment is a network-isolated Linux machine. Use lab for ALL file operations and compute. Provide command (a bash script; heredocs are supported). Each command starts at /work with persistent files, independent temporary directories and no shared shells. Source read-only /opt/source. python3 has LIBERO preconfigured, torch, NumPy, SciPy, cv2, EGL. There are 256 logical CPU cores and 8 GPU devices locally indexed 0,1,2,3,4,5,6,7. Up to 800 GiB of persistent data. Parallelize across GPUs and CPU where useful, avoiding oversubscription. The time of an individual tool call does not limit job duration. Compute is reserved until the experiment is complete. You can run long jobs for hours. No external network, host shell or package installation. wait is seconds before returning, 0..90 default 8. exit null means still running. Use job alone to read a previous job or job with stop true to stop it. Output defaults to final 18000 bytes. Set offset for earlier bytes. Do not relaunch a running job. All job commands and outputs are recorded. For an image, print a single line IMAGE: followed by base64 PNG or JPEG under 14 KB.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "job": {
+            "type": "string"
+          },
+          "wait": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "stop": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ]
+}

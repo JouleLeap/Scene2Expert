@@ -1,0 +1,12 @@
+event,description,occurrences,episodes,successful_episodes
+trigger,Check workcell alignment,10028,10028,9484
+station,Estimate a new working frame,832,832,701
+fusion,Fuse wrist observations,10995,7228,6745
+yaw,Estimate object orientation,5532,4321,4171
+servo,Estimate a close-range grasp correction,2485,1913,1617
+extension,Estimate mechanism state,1103,1103,1043
+compartment,Locate the compartment,237,237,225
+lift,Test a grasp,11197,9261,8890
+recover,Begin grasp recovery,230,220,10
+retry,Close the fingers again after recovery,219,217,10
+withdraw,Withdraw after an unsuccessful grasp,166,166,0

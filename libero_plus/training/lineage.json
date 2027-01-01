@@ -1,0 +1,15 @@
+{
+  "fusion": "cnn5/deploy/fusion",
+  "near0": "cnn2/deploy/v0",
+  "judge": "judge/deploy/judge",
+  "frame": "frame/frame",
+  "trigger": "trigger/trigger",
+  "yaw": "yaw/yaw",
+  "mechanism": "link/mechanism",
+  "v0": "cnn5/deploy/v0",
+  "v1": "cnn6/deploy/v1",
+  "v2": "cnn5/deploy/v2",
+  "v3": "cnn5/deploy/v3",
+  "slot": "slot/slot",
+  "servo": "servo/e31"
+}
