@@ -99,7 +99,7 @@ The controller occupies 40,155,040 bytes, including all weights, Python source, 
 
 <sub>I'm a little sorry for using a sensational headline to attract attention.</sub>
 
-<sub>It is now an indisputable fact that agents powered by large models possess extraordinarily powerful capabilities for understanding embodied tasks, far beyond what people once imagined possible. However, how to actually make use of these capabilities of large models in real, practical, real-world tasks directly related to production remains an important, interesting, and highly promising open question. Scene2Expert is our preliminary exploration of this question, and we hope it will inspire further exploration by our colleagues.</sub>
+<sub>It is now an indisputable fact that agents powered by large models possess extraordinarily powerful capabilities for understanding embodied tasks, far beyond what people once imagined possible. However, how to actually make use of these capabilities of large models in real, practical, real-world tasks directly related to production remains an important, interesting, and highly promising open question. Scene2Expert is our preliminary exploration of this question. On this first day of 2027, I hope it opens an entirely new path toward embodied intelligence.</sub>
 
 <sub>We will soon share the performance of the Scene2Expert framework on real-robot tasks.</sub>
 
