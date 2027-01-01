@@ -89,7 +89,7 @@ python run.py --libero-root "$PLUS_ROOT" --devices 0 --workers 1 --output runs/n
 python summarize.py runs/native --out runs/report
 ```
 
-[Controller](libero_plus/controller/policy.py) · [Training source](libero_plus/training/src) · [Third-party materials](libero_plus/THIRD_PARTY.md) · [MIT License](LICENSE)
+[Controller](libero_plus/controller/policy.py) · [Training source](libero_plus/training/src) · [Third-party materials](libero_plus/THIRD_PARTY.md) · [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
 
 The controller occupies 40,155,040 bytes, including all weights, Python source, the instruction adapter and the task catalog. Size uses decimal megabytes and excludes the simulator, Python packages, evaluation code and training files.
 

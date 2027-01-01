@@ -7,5 +7,5 @@ authors:
     given-names: Kangyun
     affiliation: JouleLeap
 version: "2.0-rc.1"
-license: MIT
+license-url: "https://github.com/JouleLeap/Scene2Expert/blob/main/LICENSE"
 repository-code: "https://github.com/JouleLeap/Scene2Expert"
