@@ -15,42 +15,45 @@
 
 ### **Agent-free execution with RGB-only vision and robot feedback.**
 
-- **9,908,998 neural parameters** across **11 visual networks and 2 MLPs**. [Active parameter counts](docs/METHOD.md#active-parameters-per-episode)
-- **4,553,200 training views** and **459,264 simulated action branches**, all generated from the original workcells.
-- **40 task families** with explicit programs for observation, motion and recovery.
-- **40.16 MB** for all controller code, weights and task definitions.
+- **9,908,998 neural parameters** across **11 visual CNNs and 2 MLPs**.
+- **40.16 MB** for the complete controller, including Python code, weights and configuration.
+- **9,484 successes in 10,030 LIBERO-Plus tasks**, with zero-shot transfer from LIBERO.
 
-[Read the exact prompt](docs/isolation/prompt.txt) · [Inspect the sandbox](docs/isolation/README.md) · [Rebuild from the original simulator](libero_plus/training/README.md)
+[Read the agent’s prompt](docs/isolation/prompt.txt) · [Explore the sandbox setup](docs/isolation/README.md) · [Retrain from scratch](libero_plus/training/README.md)
 
 ## Scene2Expert — Compiling Embodied Intelligence into Tiny Neural Experts
 
-**What would a robot need to carry on board if an agent could study its workplace in advance?**
-
-Scene2Expert uses an offline agent as an **embodied intelligence compiler**. The agent takes a description of the workplace and the tasks, builds a simulator or works with an existing one, and generates its own training examples. It trains small neural networks and writes the control programs that call them. The resulting controller can run locally, without a connection to the agent.
+Scene2Expert uses an offline agent as an **embodied intelligence compiler**. Given a description of a robot, its workspace and its tasks, the agent generates training data in simulation, trains small neural networks and writes the control programs that use their predictions. The robot runs the resulting controller locally, without calling the agent.
 
 [![One LIBERO task, eight simulated training views and two frames from the autonomous execution on LIBERO-Plus. The robot lifts a can of tomato sauce and puts it in the basket.](docs/workcell.png)](docs/TRACE.md#images-in-the-readme)
 
-### From one representative scene to many possible situations
+### From a representative workcell to a robot controller
 
-1. **Real to sim.** Measure a representative workcell. The robot geometry, camera calibration, object shapes and contact properties give the agent enough information to model the task in simulation.
-2. **Sim to more sim.** Vary the scene and the physics. Try different actions from the same starting state. A successful lift and a failed grasp can both teach the robot what to do next.
-3. **Sim to real.** Deploy the experts with a feedback controller. Each expert answers a specific question. Where is the rim? Has the drawer opened? Did the fingers close around the object?
+1. **Real to sim.** The agent models a representative workcell using the robot’s geometry, camera calibration, object shapes and physical properties such as mass and friction.
+2. **Sim to more sim.** The agent varies the scene and its physical properties, then tries different actions from the same starting state. The simulator records what the robot sees and which actions succeed or fail.
+3. **Sim to real.** The controller uses the experts’ predictions to adjust the robot’s actions as it moves. For example, a visual expert locates the rim of a bowl and a grasp classifier helps the controller decide whether to carry the bowl or try again.
 
 ### What we tested on LIBERO-Plus
 
-The agent used the original LIBERO simulator to vary camera pose, lighting, layout, object geometry, friction and sensor response. For each of 28,704 decision states, it simulated 16 alternative actions. The images taught the visual experts where to grasp. The [action outcomes](libero_plus/training/README.md#what-each-action-teaches) taught a small network to recognize when a grasp had succeeded.
+LIBERO provides a simulator and a set of workcells, so the agent started with **sim to more sim**. It generated training images for the visual experts by varying camera pose, lighting, object layout, object geometry and sensor noise.
 
-We then rebuilt all 13 networks in a fresh, isolated workspace. We started with source code and the original LIBERO workcells, regenerated the training examples and trained each network from scratch. The rebuilt weights are the ones distributed here.
+To train the grasp classifier, the agent varied physical properties such as friction and tried 16 alternative actions from each of 28,704 saved states. The simulator recorded whether each of the [459,264 attempts](libero_plus/training/README.md#what-each-action-teaches) achieved its immediate goal, such as lifting an object off the table.
 
-This experiment measures **simulation-to-simulation transfer**. The tasks are familiar. The controller has to perform them when the scene, robot or instruction changes.
+To produce the weights in this repository, we regenerated the training data and trained all 13 networks from scratch in an [isolated workspace](docs/isolation/README.md). The only task-specific inputs were the original LIBERO files and the code the agent wrote. The workspace contained no LIBERO-Plus materials or human demonstrations.
 
-### How it acts without depth
+We evaluated the controller on 10,030 variants of the original 40 tasks in LIBERO-Plus. This allowed us to test whether training on perturbations generated by the agent could make the controller robust to perturbations independently designed by the benchmark authors.
 
-Consider the task of placing tomato sauce in a basket. The robot moves its wrist toward the expected location of the sauce. A visual expert predicts an image point and the height of the object. The controller traces a ray from the wrist camera to that height to obtain a 3D grasp target. If the estimate is unreliable, the controller can fall back to the position recorded for the original workcell.
+### Closed-loop control with neural experts
 
-On a difficult approach, the robot takes a closer look. A second network predicts a correction to the grasp point. The fingers close, and the robot tries to lift the object. A grasp expert uses the finger opening and wrist motion to decide whether the robot should continue or try again.
+All 40 tasks share the same control loop. Each **task program** specifies a sequence of operations and the expected positions of objects and fixtures. It selects the experts needed for the current operation. Opening a drawer requires an estimate of its extension. Picking up an object requires an estimate of its position and a way to check the grasp.
 
-In [Object 0241](docs/TRACE.md), the grasp score was **0.005** after the first test lift. The robot opened the gripper, withdrew and tried again. The second score was **0.987**. The simulator reported success after **348 policy steps**.
+The **visual experts** use RGB images from an external camera and a wrist camera. To locate an object without a depth sensor, an object localization network identifies a target pixel and estimates the target’s height above the work surface. The controller uses the camera pose to project a ray through that pixel. The estimated height determines the target’s 3D position along the ray. When confidence is low, the controller can fall back to the position recorded for the original workcell.
+
+The **geometric controller** compares the desired gripper pose with the measured pose and computes the next translation, rotation and gripper command. The task program uses new observations and expert predictions to decide whether to proceed, take another look or retry an operation.
+
+For example, in [Object 0241](docs/TRACE.md), the robot had to place a can of tomato sauce in a basket. A **wrist correction network** used three close-up images to refine the grasp point. After a short test lift, a **grasp classifier** scored the attempt using the finger gap, wrist motion, object type and planned grasp offset.
+
+The first grasp scored **0.005**, and the median gap between the fingers was just 3.13 mm. Together, these measurements triggered a retry. The robot opened its gripper, withdrew and approached the can again. The second grasp scored **0.987**. The robot placed the can in the basket, completing the task in **348 policy steps**.
 
 ### Native evaluation results
 
@@ -62,26 +65,26 @@ In [Object 0241](docs/TRACE.md), the grasp score was **0.005** after the first t
 | Long | 2,417 | 2,519 | 95.95% |
 | **Overall** | **9,484** | **10,030** | **94.56%** |
 
-Each public variant contributes one episode. The evaluator allows **600 policy steps per episode** in all four suites after ten settling steps. It stops at the first success reported by the native environment.
+We ran one episode per public variant. In all four suites, the robot had ten settling steps followed by up to **600 policy steps**. The evaluator stopped at the first success signal from the simulator. The overall rate gives every variant equal weight.
 
-[Seven perturbations](libero_plus/results/SCORES.md) · [Suite breakdown](libero_plus/results/suite_category.csv) · [Evaluation protocol](docs/PROTOCOL.md) · [Numerical example](docs/TRACE.md) · [How often the controller used feedback](docs/METHOD.md#how-often-the-controller-used-feedback)
+[Results by perturbation](libero_plus/results/SCORES.md) · [Results by suite and perturbation](libero_plus/results/suite_category.csv) · [Evaluation protocol](docs/PROTOCOL.md) · [Numerical example](docs/TRACE.md) · [How often the controller used feedback](docs/METHOD.md#how-often-the-controller-used-feedback)
 
-### How to interpret the result
+### What the score measures
 
-Scene2Expert is a **suite-conditioned hybrid controller built by an offline agent**. It combines neural estimates with explicit task sequences, geometric priors and feedback rules. The agent makes design decisions during development. During execution, the controller selects and runs its own programs without a language model, code generation or online simulation search.
+The score measures how reliably a **hybrid controller** performs known tasks under changing conditions. The agent wrote the task programs, which specify the sequence of operations, expected object positions and recovery rules. During an episode, the controller uses neural predictions and robot feedback to adjust the robot’s movements. It never calls a language model, generates code or simulates alternative actions.
 
-**Language.** A rule-based parser maps the suite and instruction to one of the known tasks. It strips simulator suffixes and recognizes alternative names and descriptions, including aliases from public LIBERO-Plus paraphrases. The small networks handle perception and manipulation. Open-ended language understanding is outside their scope.
+*Note on instruction matching.* A [rule-based parser](libero_plus/controller/s2e_instruction.py) uses the suite name and instruction to select a known task. Some rules use aliases from public LIBERO-Plus paraphrases. This score includes benchmark-specific instruction matching and does not measure open-ended language understanding, which our 40 MB controller was never designed to handle.
 
 ### Reproduce the result
 
-To recompute the tables from the recorded outcomes, run
+To recompute the scores from the published episode records, run the following commands from the repository root.
 
 ```bash
 cd libero_plus
 python summarize.py results/episodes.csv --out report
 ```
 
-To run the controller, follow the [installation instructions](libero_plus/INSTALL.md). From the same directory, run one episode or the entire benchmark. Use the same output directory to resume an interrupted evaluation.
+To run the controller, follow the [installation instructions](libero_plus/INSTALL.md). In `libero_plus/`, the first command below runs the tomato sauce example. The next two run the full benchmark and summarize the results. To resume an interrupted evaluation, repeat the evaluation command with the same output directory.
 
 ```bash
 python run.py --libero-root "$PLUS_ROOT" --suite Object --id 241 --output runs/one
@@ -91,7 +94,7 @@ python summarize.py runs/native --out runs/report
 
 [Controller](libero_plus/controller/policy.py) · [Training source](libero_plus/training/src) · [Third-party materials](libero_plus/THIRD_PARTY.md) · [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
 
-The controller occupies 40,155,040 bytes, including all weights, Python source, the instruction adapter and the task catalog. Size uses decimal megabytes and excludes the simulator, Python packages, evaluation code and training files.
+The controller package contains 40,155,040 bytes of code, weights and task definitions, including the instruction parser. The reported size excludes the simulator, Python dependencies, evaluation scripts and training files.
 
 ---
 
